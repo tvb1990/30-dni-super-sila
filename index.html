@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 дни Суперсила — Превърни телефона в инструмент за развитие</title>
+<style>
+  :root {
+    --hero: #6C3CE1;
+    --accent: #FF6B35;
+    --gold: #FBBF24;
+    --bg: #FAF9FE;
+    --card: #FFFFFF;
+    --text: #1E1B4B;
+    --sub: #6B7280;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #6C3CE1 0%, #8B5CF6 50%, #A78BFA 100%);
+    color: white; text-align: center; padding: 80px 20px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -30px; left: 0; right: 0;
+    height: 60px; background: var(--bg); border-radius: 50% 50% 0 0;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 16px; }
+  .hero .emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+  .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto 32px; }
+  
+  .cta-btn {
+    display: inline-block; background: var(--accent); color: white;
+    padding: 16px 40px; border-radius: 50px; font-size: 1.2rem;
+    font-weight: 700; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(255,107,53,0.4);
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,107,53,0.5); }
+  
+  /* Sections */
+  .section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+  .section h2 { font-size: 2rem; text-align: center; margin-bottom: 12px; }
+  .section .subtitle { text-align: center; color: var(--sub); margin-bottom: 48px; font-size: 1.1rem; }
+  
+  /* Problem/Solution */
+  .problem-solution { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+  .box { background: var(--card); border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .box.red { border-left: 4px solid #EF4444; }
+  .box.green { border-left: 4px solid #10B981; }
+  .box h3 { font-size: 1.4rem; margin-bottom: 16px; }
+  .box ul { list-style: none; }
+  .box li { padding: 8px 0; }
+  .box li::before { content: '• '; font-weight: bold; }
+  .box.red li::before { color: #EF4444; }
+  .box.green li::before { color: #10B981; }
+  
+  /* Weeks Grid */
+  .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 40px; }
+  .week-card {
+    background: var(--card); border-radius: 16px; padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.2s;
+    border-top: 4px solid var(--hero);
+  }
+  .week-card:hover { transform: translateY(-4px); }
+  .week-card .num { font-size: 0.85rem; color: var(--hero); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .week-card h3 { font-size: 1.3rem; margin: 8px 0; }
+  .week-card .emoji-big { font-size: 2.5rem; }
+  
+  /* Pricing */
+  .pricing {
+    background: var(--card); border-radius: 24px; padding: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: center;
+    max-width: 450px; margin: 40px auto 0;
+  }
+  .pricing .free-badge {
+    display: inline-block; background: #10B981; color: white;
+    padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .pricing .price { font-size: 3rem; font-weight: 900; color: var(--hero); }
+  .pricing .period { color: var(--sub); font-size: 1rem; }
+  
+  /* How it Works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+  .step { text-align: center; }
+  .step .circle {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--hero);
+    color: white; font-size: 1.5rem; font-weight: 900; display: flex;
+    align-items: center; justify-content: center; margin: 0 auto 16px;
+  }
+  
+  /* Footer */
+  footer { text-align: center; padding: 40px 20px; color: var(--sub); font-size: 0.9rem; }
+  
+  @media (max-width: 768px) {
+    .problem-solution { grid-template-columns: 1fr; }
+    .hero { padding: 50px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <span class="emoji">🦸</span>
+  <h1>30 дни Суперсила</h1>
+  <p>Превърни телефона от враг в инструмент за развитие. 30 дигитални мисии, които вдъхновяват децата да творят, мислят и действат.</p>
+  <a href="#start" class="cta-btn">🎁 Вземи 5 безплатни мисии</a>
+</header>
+
+<!-- Problem/Solution -->
+<section class="section">
+  <h2>Телефонът не е враг</h2>
+  <p class="subtitle">Проблемът не е в екрана — а в това, което детето прави на него.</p>
+  
+  <div class="problem-solution">
+    <div class="box red">
+      <h3>❌ Без Суперсила</h3>
+      <ul>
+        <li>Безкрайно скролване в TikTok</li>
+        <li>Пасивна консумация на съдържание</li>
+        <li>Капризи при опит за спиране</li>
+        <li>Чувство за вина у родителите</li>
+        <li>Пропуснато време за развитие</li>
+      </ul>
+    </div>
+    <div class="box green">
+      <h3>✅ Със Суперсила</h3>
+      <ul>
+        <li>Детето получава мисия → действа в реалния свят</li>
+        <li>Учи се да готви, експериментира, твори</li>
+        <li>Са̀мо иска още предизвикателства</li>
+        <li>Родителите са спокойни и горди</li>
+        <li>Екранното време = време за растеж</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" style="background:#fff; border-radius: 40px 40px 0 0; margin-top:20px;">
+  <h2>Как работи?</h2>
+  <p class="subtitle">4 лесни стъпки към суперсилата</p>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="circle">1</div>
+      <h3>Регистрирай се</h3>
+      <p>Безплатен акаунт за теб и детето</p>
+    </div>
+    <div class="step">
+      <div class="circle">2</div>
+      <h3>Избери мисия</h3>
+      <p>Нова мисия всеки ден в приложението</p>
+    </div>
+    <div class="step">
+      <div class="circle">3</div>
+      <h3>Изпълни в реалността</h3>
+      <p>Детето действа — готви, твори, открива</p>
+    </div>
+    <div class="step">
+      <div class="circle">4</div>
+      <h3>Качи резултата</h3>
+      <p>Снимка или видео → печели точки и значки</p>
+    </div>
+  </div>
+</section>
+
+<!-- Weeks -->
+<section class="section">
+  <h2>6 седмици приключения</h2>
+  <p class="subtitle">30 мисии, които развиват различни суперсили</p>
+  
+  <div class="weeks">
+    <div class="week-card">
+      <span class="num">Седмица 1</span>
+      <span class="emoji-big">🍳</span>
+      <h3>Майстор-готвач</h3>
+      <p>5 кулинарни мисии — от смути до домашна пица. Детето открива радостта от приготвянето на храна.</p>
+    </div>
+    <div class="week-card">
+      <span class="num">Седмица 2</span>
+      <span class="emoji-big">🔍</span>
+      <h3>Детектив</h3>
+      <p>Разследва мистерии, събира улики, разчита кодове. Развива логическо мислене и наблюдателност.</p>
+    </div>
+    <div class="week-card">
+      <span class="num">Седмица 3</span>
+      <span class="emoji-big">🎨</span>
+      <h3>Творец</h3>
+      <p>Рисуване, конструиране, създаване. 5 арт предизвикателства, които отключват въображението.</p>
+    </div>
+    <div class="week-card">
+      <span class="num">Седмица 4</span>
+      <span class="emoji-big">👨‍👩‍👧</span>
+      <h3>Семеен отбор</h3>
+      <p>Мисии, които изискват цялото семейство — игри, разкази, споделени моменти без екрани.</p>
+    </div>
+    <div class="week-card">
+      <span class="num">Седмица 5</span>
+      <span class="emoji-big">🔬</span>
+      <h3>Млад учен</h3>
+      <p>Вулкан от сода, невидимо мастило, магнитни експерименти. Наука, която може да пипнеш.</p>
+    </div>
+    <div class="week-card">
+      <span class="num">Седмица 6</span>
+      <span class="emoji-big">🏆</span>
+      <h3>Супергерой</h3>
+      <p>Голямото финално предизвикателство. Детето комбинира всички суперсили и печели титлата.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="start">
+  <h2>Започни безплатно</h2>
+  <p class="subtitle">Няма риск. Само суперсила.</p>
+  
+  <div class="pricing">
+    <div class="free-badge">🎁 БЕЗПЛАТНО</div>
+    <p style="margin-bottom:8px;">Изтегли PDF с</p>
+    <div class="price">5 мисии</div>
+    <p class="period">+ видео сценарии за Reels/TikTok</p>
+    <p style="color:var(--sub); margin:16px 0;">Стойност: <s>19.90€</s> → <strong>0 лв</strong></p>
+    <a href="#" class="cta-btn" style="display:block; text-align:center;">🎁 Вземи безплатния PDF</a>
+    <p style="font-size:0.85rem; color:var(--sub); margin-top:12px;">След това: Premium достъп <strong>19 лв/мес</strong> за всички 30 мисии</p>
+  </div>
+</section>
+
+<footer>
+  <p>🦸 30 дни Суперсила &copy; 2026 — Създадено с ❤️ за деца и родители</p>
+</footer>
+
+</body>
+</html>
